@@ -1,0 +1,99 @@
+/* Prism.css */
+.scene {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0a0f1c;
+  perspective: 1200px;
+  font-family: system-ui, sans-serif;
+}
+
+.prism {
+  width: 140px;
+  height: 200px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  cursor: pointer;
+}
+
+.prism.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotateX(var(--rx)) rotateY(var(--ry)); }
+  50% { transform: translateY(-20px) rotateX(var(--rx)) rotateY(var(--ry)); }
+}
+
+.face {
+  position: absolute;
+  transition: all 0.4s ease;
+}
+
+/* Triangular top/bottom */
+.top, .bottom {
+  width: 140px;
+  height: 140px;
+  background: linear-gradient(135deg, var(--main), var(--glow));
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  opacity: 0.95;
+}
+
+.top {
+  transform: translateY(-70px) rotateX(90deg);
+}
+
+.bottom {
+  transform: translateY(30px) rotateX(-90deg);
+}
+
+/* Rectangular sides */
+.side {
+  width: 140px;
+  height: 200px;
+  background: linear-gradient(to bottom, var(--main)80, var(--glow));
+  opacity: 0.9;
+}
+
+.s1 {
+  transform: rotateY(0deg) translateZ(40px);
+}
+
+.s2 {
+  transform: rotateY(120deg) translateZ(40px);
+}
+
+.s3 {
+  transform: rotateY(240deg) translateZ(40px);
+}
+
+/* Glow */
+.glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
+  transition: background 0.4s ease;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-top: 60px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
